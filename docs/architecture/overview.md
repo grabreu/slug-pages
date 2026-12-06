@@ -1,5 +1,16 @@
 # Architecture
 
+Inspired by [DontPad](https://dontpad.com)'s URL-as-a-page concept, with a different take on the editing experience and underlying architecture.
+
+## Behavior
+
+- **URL as a page:** visit any path and start writing immediately. No login or creation step.
+- **Autosave:** changes are persisted automatically after a pause in typing.
+- **Shared by design:** anyone with the URL can read and edit the page. See [ADR 0001](../adr/0001-no-authentication.md).
+- **Conflict handling:** if the page changed remotely, choose between reloading the latest version or overwriting it with your local changes.
+- **Soft delete:** clearing a page removes its content while keeping the slug available for editing.
+- **Markdown, if you want it:** a side-by-side preview renders the page's content as Markdown; plain text works too. See [ADR 0003](../adr/0003-markdown-split-pane.md).
+
 ## Domain Model
 
 `Page` is the only entity, keyed by `slug`. There is no separate create step: a page is implicitly created on its first save (`onConflictDoNothing` insert), and a save on an unknown slug with no prior `updatedAt` is that first write. `updatedAt` doubles as the optimistic-concurrency token described below.
