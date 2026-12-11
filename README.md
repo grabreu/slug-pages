@@ -1,11 +1,13 @@
 # slug-pages
 
-[![app](https://github.com/grabreu/slug-pages/actions/workflows/app.yml/badge.svg?branch=main)](https://github.com/grabreu/slug-pages/actions/workflows/app.yml)
+[![pipeline](https://github.com/grabreu/slug-pages/actions/workflows/pipeline.yml/badge.svg?branch=main)](https://github.com/grabreu/slug-pages/actions/workflows/pipeline.yml)
 [![License](https://img.shields.io/github/license/grabreu/slug-pages)](LICENSE)
 
 Anonymous, no-login scratchpad: visit any URL and start typing.
 
 Site: <https://slug-pages.grabreu.dev>
+
+Docs: [`adr`](docs/adr), [`architecture`](docs/architecture).
 
 ## Architecture
 
@@ -22,27 +24,36 @@ flowchart LR
 | Database  | Cloudflare D1, Drizzle ORM | [`src/db`](src/db), [`drizzle`](drizzle) |
 | Worker    | Cloudflare Workers         | [`wrangler.jsonc`](wrangler.jsonc)       |
 
-Domain model and request flow are in [`docs/architecture/overview.md`](docs/architecture/overview.md). Decisions are recorded in [`docs/adr`](docs/adr).
-
 ## Run
 
 Requires [pnpm](https://pnpm.io).
 
+Once:
+
 ```bash
 pnpm install
+```
+
+Then:
+
+```bash
 pnpm db:migrate:local
 pnpm dev
 ```
 
 Local site: <http://localhost:3000>.
 
-## Checks
+## Commands
 
 ```bash
+# checks
 pnpm check
 pnpm typecheck
 pnpm build
 pnpm test
+
+# new migration
+pnpm db:generate
 ```
 
 ## Deploy
